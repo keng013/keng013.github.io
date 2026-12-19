@@ -1,5 +1,15 @@
 name: Generate pnpm Lockfile
 on:
+  push:
+    branches:
+      - feat/frontend-lab
+    paths:
+      - package.json
+      - pnpm-workspace.yaml
+      - apps/**/package.json
+      - packages/**/package.json
+      - pnpm-lock.yaml
+      - .github/workflows/lockfile.yml
   workflow_dispatch:
     inputs:
       target_branch:
@@ -9,7 +19,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: lockfile-${{ inputs.target_branch }}
+  group: lockfile-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   lockfile:
@@ -18,7 +28,7 @@ jobs:
       - name: Checkout target branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.target_branch }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.target_branch || github.ref_name }}
           fetch-depth: 0
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -43,5 +53,5 @@ jobs:
             echo "Lockfile is already current."
           else
             git commit -m "build: generate pnpm lockfile"
-            git push origin HEAD:"${{ inputs.target_branch }}"
+            git push origin HEAD:"${{ github.event_name == 'workflow_dispatch' && inputs.target_branch || github.ref_name }}"
           fi
