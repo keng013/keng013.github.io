@@ -1,0 +1,14 @@
+{
+  "name": "kritdev-lab",
+  "private": true,
+  "packageManager": "pnpm@10.12.1",
+  "scripts": {
+    "dev": "pnpm --filter kritdev dev",
+    "build": "turbo run build && node scripts/assemble.mjs",
+    "typecheck": "turbo run typecheck",
+    "demo:create": "node scripts/create-demo.mjs"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0"
+  }
+}
