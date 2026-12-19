@@ -1,24 +1,14 @@
 {
-  "name": "kritdev",
-  "version": "0.2.0",
+  "name": "kritdev-lab",
   "private": true,
+  "packageManager": "pnpm@10.12.1",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "next": "^15.5.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "lucide-react": "^0.468.0",
-    "simple-icons": "^14.0.0",
-    "motion": "^12.0.0"
+    "dev": "pnpm --filter kritdev dev",
+    "build": "turbo run build && node scripts/assemble.mjs",
+    "typecheck": "turbo run typecheck",
+    "demo:create": "node scripts/create-demo.mjs"
   },
   "devDependencies": {
-    "typescript": "^5.8.0",
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0"
+    "turbo": "^2.5.0"
   }
 }

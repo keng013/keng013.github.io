@@ -1,8 +1,4 @@
-# KRITDEV
-Next.js static portfolio migration. The legacy root index.html is retained until production cutover.
+# KRITDEV LAB
+Multi-app static portfolio and demo workspace. Node 22, pnpm 10.
 
-## Local verification
-Use Node.js 22. Run npm install, npm run typecheck, npm run build, then serve out/ with a static server. Commit the generated package-lock.json before switching CI to npm ci.
-
-## Deployment
-After verification, merge the migration and configure GitHub Pages source to GitHub Actions. Deploy the out/ directory, not the repository root. No server runtime is required.
+Run `pnpm install`, `pnpm typecheck`, `pnpm build`. Serve `site/` to verify all paths. Commit lockfile before enforcing frozen installs. `pnpm demo:create 05-example` creates a registry entry and folder only; add framework and build configuration before marking ready. Production cutover requires green CI, merge and Pages source set to GitHub Actions, then manually run Deploy Lab to Pages. Legacy root index.html retained until cutover.

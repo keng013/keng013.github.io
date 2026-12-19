@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "01-void",
+    "title": "VOID — Audio Experience",
+    "category": "Landing Page",
+    "framework": "React + Vite",
+    "description": "Experimental audio product landing page.",
+    "status": "ready"
+  },
+  {
+    "slug": "02-medical",
+    "title": "MEDIQ — Healthcare Workspace",
+    "category": "Dashboard",
+    "framework": "Angular",
+    "description": "Clinical workspace with synthetic data.",
+    "status": "planned"
+  },
+  {
+    "slug": "03-fintech",
+    "title": "NEXUS — Fintech Platform",
+    "category": "Dashboard",
+    "framework": "Next.js",
+    "description": "Financial analytics concept.",
+    "status": "planned"
+  },
+  {
+    "slug": "04-saas",
+    "title": "NEURAL — AI Workspace",
+    "category": "Web App",
+    "framework": "React",
+    "description": "AI workspace concept.",
+    "status": "planned"
+  }
+]
